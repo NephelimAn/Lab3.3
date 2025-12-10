@@ -64,6 +64,7 @@ public class Tariff
         this.strategy = strategy ?? throw new ArgumentNullException(nameof(strategy));
     }
 
+    // Полиморфизм
     public decimal GetFinalCost() => strategy.CalculateCost(BasePrice);
 
     public override string ToString()
@@ -145,11 +146,7 @@ public class Program
         }
     }
 
-    //
-    // ==== БЕЗОПАСНЫЙ ВВОД ЧИСЕЛ ====
-    //
-
-    // Безопасный ввод decimal
+    
     private static decimal ReadDecimal()
     {
         while (true)
@@ -163,7 +160,7 @@ public class Program
         }
     }
 
-    // Безопасный ввод decimal с ограничением диапазона
+    
     private static decimal ReadDecimalInRange(decimal min, decimal max)
     {
         while (true)
